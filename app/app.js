@@ -206,24 +206,77 @@ V.more=()=>{
  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
  page('more',`<h1>المزيد</h1>
  <div class="card"><a class="btn s b" href="#/body">القياسات والصور</a></div>
+ <div class="card row"><div><b>جولة تعريفية</b><div class="sub">تعلّم التطبيق خطوة خطوة</div></div><span class="sp"></span><button class="btn sm" id="rt">ابدأ الجولة</button></div>
  <h2>الملف الشخصي</h2><div class="card"><label>الاسم</label><input type="text" id="pn" value="${esc(S.profile.name)}">
  <div class="grid2"><div><label>الوزن</label><input type="number" id="pw" value="${S.profile.weight}"></div><div><label>الطول</label><input type="number" id="ph" value="${S.profile.height}"></div></div>
  <label>هدف الخطوات</label><input type="number" id="pg" value="${S.sets.goal}"><button class="btn b" id="ps" style="margin-top:12px">حفظ</button></div>
  <h2>المظهر</h2><div class="card row"><span>الوضع الفاتح</span><span class="sp"></span><button class="btn s sm" id="th">${S.theme==='light'?'مفعّل':'غير مفعّل'}</button></div>
- <h2>نسخة احتياطية</h2><div class="card"><p class="sub">بياناتك على الجهاز بس. لو مسحت التطبيق أو بيانات سفاري هتضيع، فاحفظ نسخة من وقت لوقت (الصور مش داخلة).</p>
+ <h2>نسخة احتياطية</h2><div class="card" id="bkcard"><p class="sub">بياناتك على الجهاز بس. لو مسحت التطبيق أو بيانات سفاري هتضيع، فاحفظ نسخة من وقت لوقت (الصور مش داخلة).</p>
  <div class="row" style="margin-top:10px"><button class="btn" id="ex">تصدير</button><label class="btn s" style="margin:0">استيراد<input type="file" accept=".json" id="im" hidden></label></div></div>
  ${standalone?'':'<div class="warn">أنت فاتح من سفاري. علشان البيانات تتحفظ بشكل ثابت: Share ← Add to Home Screen.</div>'}
  <div class="sub" style="text-align:center;margin-top:18px">B Fit للآيفون · نسخة الويب ${N('1.0')}</div>`);
+ $('#rt').onclick=()=>{S.tourDone=false;startTour()};
  $('#ps').onclick=async()=>{S.profile.name=$('#pn').value.trim()||S.profile.name;S.profile.weight=+$('#pw').value||70;S.profile.height=+$('#ph').value||170;S.sets.goal=+$('#pg').value||8000;await save();toast('اتحفظ')};
  $('#th').onclick=async()=>{S.theme=S.theme==='light'?'dark':'light';applyTheme();await save();V.more()};
  $('#ex').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bfit-backup-'+ymd()+'.json';a.click()};
  $('#im').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.v!==1||!j.sessions)throw 0;if(!confirm('هيستبدل بياناتك الحالية. متأكد؟'))return;S=Object.assign(blank(),j);await save();applyTheme();toast('تم الاستيراد');location.hash='#/home'}catch(x){toast('الملف مش صالح')}}};
 
+
+/* ---------- guided tour ---------- */
+const TOUR=[
+ {r:'home',t:'أهلاً بيك في B Fit',b:'هنمشي سوا خطوة خطوة ونشوف التطبيق بيشتغل إزاي. هياخد دقيقتين بس.'},
+ {r:'home',s:'.hero',t:'ملخص يومك',b:'هنا بتلاقي تمرين النهارده. لما تجهّز جدولك، زر «ابدأ التمرين» بيفتح الجلسة على طول.'},
+ {r:'home',s:'.grid3',t:'أرقامك النهارده',b:'خطواتك، السعرات اللي حرقتها من المشي، وعدد تمارين الأسبوع. بتتحدّث لوحدها.'},
+ {r:'lib',s:'#q',t:'مكتبة التمارين',b:'٨٣٠ تمرين بالعربي والإنجليزي. اكتب اسم التمرين، أو اختار العضلة من الأزرار اللي تحت.'},
+ {r:'lib',s:'#l .ex',t:'اضغط على أي تمرين',b:'هتشوف صورتين بيوضّحوا الحركة وشرحها، ومن هناك تقدر تضيفه ليوم في جدولك.'},
+ {r:'plan',s:'.days',t:'جدولك الأسبوعي',b:'اختار اليوم من الصف ده، وتحته هتشوف تمارينه. الأيام اللي فيها تمارين عليها إطار أخضر.'},
+ {r:'plan',s:'.card, .empty, .ex',t:'ضيف تمارينك',b:'من مكتبة التمارين اضغط على التمرين واختار اليوم. تقدر تحذف أي تمرين من هنا.',alt:'#app a.btn[href="#/lib"]'},
+ {r:'home',s:'.hero .btn',t:'ابدأ التمرين',b:'لما يكون عندك تمارين النهارده، اضغط هنا. هتكتب الوزن والتكرار لكل مجموعة وتعلّم عليها ✓، وفي الآخر اضغط «إنهاء وحفظ».'},
+ {r:'steps',s:'.card',t:'عدّاد الخطوات',b:'اضغط «ابدأ عد الخطوات» وسيب التطبيق مفتوح والشاشة منورة. على الآيفون ده الحل الوحيد، فالعدّ بيقف لو قفلت الشاشة.',pos:'bottom'},
+ {r:'steps',s:'.warn',t:'كلام صريح',b:'الآيفون مبيدّيش التطبيقات عدّاد الخطوات بتاعه. لو عايز رقم دقيق، اكتب خطواتك بإيدك من تطبيق Health.'},
+ {r:'prog',s:'.grid3',t:'تقدّمك',b:'عدد تمارينك، الحمل الكلي، وأرقامك القياسية. كل ما تتمرن أكتر، الرسوم هنا بتتحسّن.'},
+ {r:'more',s:'#bkcard',t:'احفظ بياناتك',b:'كل بياناتك على موبايلك بس. اضغط «تصدير» من وقت لوقت واحتفظ بالملف، وتقدر تستورده تاني.'},
+ {r:'more',s:'#rt',t:'تعيد الجولة وقت ما تحب',b:'الزر ده بيرجّعك للجولة دي. وعشان التطبيق يفضل معاك: من سفاري اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».'},
+ {r:'home',t:'جاهز تبدأ',b:'ابدأ بإنك تضيف تمارين لجدولك. بالتوفيق!'}
+];
+let TR={on:false,i:0};
+function tourClose(done){TR.on=false;document.querySelectorAll('.tour').forEach(e=>e.remove());if(done){S.tourDone=true;save()}}
+function startTour(){if(TR.on)return;TR={on:true,i:0};tourShow()}
+function tourShow(){
+ const st=TOUR[TR.i];
+ const cur=(location.hash||'#/home').slice(2)||'home';
+ if(cur!==st.r){location.hash='#/'+st.r}
+ let tries=0;
+ const go=()=>{
+  if(!TR.on)return;
+  let el=null;if(st.s){el=document.querySelector(st.s);if(!el&&st.alt)el=document.querySelector(st.alt)}
+  if(st.s&&!el&&tries++<12){setTimeout(go,120);return}
+  if(el)el.scrollIntoView({block:'center'});
+  setTimeout(()=>tourDraw(el,st),el?220:0)};
+ setTimeout(go,60)}
+function tourDraw(el,st){
+ document.querySelectorAll('.tour').forEach(e=>e.remove());
+ const W=innerWidth,H=innerHeight,n=TOUR.length,last=TR.i===n-1;
+ const wrap=document.createElement('div');wrap.className='tour';
+ let r=null;if(el){const b=el.getBoundingClientRect();r={x:Math.max(4,b.left-6),y:Math.max(4,b.top-6),w:Math.min(W-8,b.width+12),h:Math.min(b.height+12,H*0.6)}}
+ wrap.innerHTML=(r?`<div class="tour-hole" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px"></div>`:'<div class="tour-dim"></div>')+
+ `<div class="tour-card"><div class="tour-n">${N((TR.i+1)+' / '+n)}</div><h3>${st.t}</h3><p>${st.b}</p>
+ <div class="row" style="margin-top:12px"><button class="btn s sm" id="tk">تخطي</button><span class="sp"></span>${TR.i?'<button class="btn s sm" id="tp">السابق</button>':''}<button class="btn sm" id="tn">${last?'يلا نبدأ':'التالي'}</button></div></div>`;
+ document.body.appendChild(wrap);
+ const card=wrap.querySelector('.tour-card');const ch=card.offsetHeight;
+ let top;if(!r)top=Math.max(20,(H-ch)/2);else{const below=(r.y+r.h/2)<H/2&&st.pos!=='bottom';top=below?Math.min(H-ch-90,r.y+r.h+14):Math.max(12,r.y-ch-14);if(st.pos==='bottom')top=Math.max(12,r.y-ch-14)}
+ if(r&&top<r.y+r.h&&top+ch>r.y){top=r.y+r.h+14>H-ch-12?12:r.y+r.h+14}
+ card.style.top=top+'px';
+ wrap.querySelector('#tn').onclick=()=>{if(last){tourClose(true);location.hash='#/home'}else{TR.i++;tourShow()}};
+ const p=wrap.querySelector('#tp');if(p)p.onclick=()=>{TR.i--;tourShow()};
+ wrap.querySelector('#tk').onclick=()=>tourClose(true)}
+addEventListener('resize',()=>{if(TR.on)tourShow()});
+
 /* ---------- router ---------- */
 function route(){
  if(!S.profile){V.onboard();return}
  const h=(location.hash||'#/home').slice(2)||'home';
- (V[h]||V.home)();window.scrollTo(0,0)}
+ (V[h]||V.home)();window.scrollTo(0,0);if(!S.tourDone&&!TR.on&&h==='home'&&!location.search.includes('notour'))setTimeout(startTour,500)}
 window.addEventListener('hashchange',route);
 (async()=>{
  try{await Promise.race([openDB(),new Promise((_,j)=>setTimeout(j,2500))])}catch(e){db=null}
@@ -232,9 +285,14 @@ window.addEventListener('hashchange',route);
  applyTheme();
  if(location.search.includes('demo')&&!S.profile)demo();
  route();
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+   const chk=()=>{try{reg.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,6*3600e3);
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)updBar()})});
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)updBar()})}
 })();
-function demo(){S.profile={name:'سفيان',weight:78,height:178};S.sets.goal=8000;
+function demo(){if(!location.search.includes('tour'))S.tourDone=true;S.profile={name:'سفيان',weight:78,height:178};S.sets.goal=8000;
  const ids=LIB.filter(e=>e[3]==='صدر').slice(0,4).map(e=>e[0]);S.plan[dayIdx(new Date())]=ids;S.plan[1]=ids.slice(0,3);S.plan[3]=ids.slice(1);
  for(let i=1;i<=6;i++){const d=new Date();d.setDate(d.getDate()-i);S.steps[ymd(d)]={auto:3000+i*600,manual:0};
   if(i%2)S.sessions.push({d:ymd(d),min:48,ex:[{id:ids[0],sets:[{w:60,r:10},{w:62.5,r:8}]}]});S.body.push({d:ymd(d),weight:79-i*.2})}
@@ -242,3 +300,5 @@ function demo(){S.profile={name:'سفيان',weight:78,height:178};S.sets.goal=8
 /* keep the tab bar tappable when a host overlay (corner badge) is shown */
 setInterval(()=>{const f=document.getElementById('nl-badge-frame');const on=!!(f&&f.offsetHeight>0&&getComputedStyle(f).display!=='none');
  if(document.documentElement.classList.contains('lift')!==on)document.documentElement.classList.toggle('lift',on)},250);
+
+function updBar(){if(document.getElementById('updbar'))return;const b=document.createElement('button');b.id='updbar';b.className='updbar';b.textContent='في نسخة جديدة من B Fit. اضغط هنا للتحديث';b.onclick=()=>location.reload();document.body.appendChild(b)}

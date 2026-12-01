@@ -73,3 +73,12 @@ a.btn,a{text-decoration:none}
 :root.lift #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160px)}
 :root.lift .sheet>div{padding-bottom:calc(env(safe-area-inset-bottom) + 90px)}
 :root.lift .toast{bottom:170px}
+
+.tour{position:fixed;inset:0;z-index:100}
+.tour-dim{position:absolute;inset:0;background:rgba(0,0,0,.78)}
+.tour-hole{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.78);border:2px solid var(--g);pointer-events:none;transition:all .25s}
+.tour-card{position:absolute;left:14px;right:14px;max-width:520px;margin:0 auto;background:var(--s);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.tour-card h3{font-size:19px;margin:4px 0 6px}
+.tour-card p{color:var(--lo);font-size:15px;line-height:1.65}
+.tour-n{color:var(--g);font-size:13px;font-weight:700}
+.updbar{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:12px;right:12px;max-width:520px;margin:0 auto;z-index:90;background:var(--g);color:var(--on);font-weight:700;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
