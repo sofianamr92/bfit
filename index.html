@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B Fit — تمارينك وخطواتك وتقدّمك في تطبيق واحد</title>
-<meta name="description" content="B Fit تطبيق بالعربي لأندرويد وآيفون: جدول تمارين تلقائي، مكتبة 873 تمرين، عداد خطوات، متابعة وزن وصور تقدّم. من غير إعلانات.">
+<meta name="description" content="B Fit تطبيق بالعربي: جدول تمارين تلقائي، مكتبة 873 تمرين، عداد خطوات، سعرات ووجبات بالبحث والباركود، متابعة كوتش ومتدرب. من غير إعلانات.">
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:T;src:url(fonts/Tajawal-Regular.ttf);font-weight:400}
@@ -47,6 +47,9 @@ h2{font-size:32px;margin-bottom:10px}
 ol{list-style:none;counter-reset:s;display:grid;gap:12px}
 ol li{counter-increment:s;background:var(--s);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 18px;display:flex;gap:14px;align-items:flex-start}
 ol li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--g);color:#04210F;font-weight:700;display:grid;place-items:center}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:14px 18px;line-height:1.8}
+.shot{width:100%;border:1px solid var(--line);border-radius:18px;display:block;margin-top:16px}
 .note{background:#2a2414;border:1px solid #4a3f1d;border-radius:16px;padding:18px 20px;color:#f0dfae;margin-top:18px}
 .note b{color:#ffe9a3}
 .dl{background:linear-gradient(160deg,#173527,#10201a);border:1px solid var(--line);border-radius:26px;padding:40px;text-align:center}
@@ -59,17 +62,30 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;colo
 </head>
 <body>
 <div class="w">
-<nav><div class="brand"><img src="img/icon.png" alt="">B Fit</div><a class="btn sm" href="#download">تحميل</a></nav>
+<nav><div class="brand"><img src="img/icon.png" alt="">B Fit</div><a class="btn sm" href="https://bfit-balance.web.app">افتح التطبيق</a></nav>
 <header class="hero">
 <div>
 <h1>تمارينك وخطواتك وتقدّمك في <em>تطبيق واحد</em></h1>
 <p class="lead">B Fit تطبيق بالعربي لأندرويد وآيفون. بيعملك جدول تمارين على مقاسك أو بيشغّل برنامج كابتنك، وبيعد خطواتك، وبيوريك تقدّمك بالأرقام والرسوم. من غير إعلانات، وبيشتغل من غير إنترنت.</p>
-<div class="cta"><a class="btn" href="#android">⬇ أندرويد (تحميل APK)</a><a class="btn s" href="#iphone"> آيفون (نسخة سفاري)</a></div>
+<div class="cta"><a class="btn" href="https://bfit-balance.web.app">افتح النسخة الجديدة على الويب</a><a class="btn s" href="#android">⬇ أندرويد (تحميل APK)</a><a class="btn s" href="#iphone"> آيفون (نسخة سفاري)</a></div>
 <p class="meta">أندرويد 8.0 فما فوق (<bdi>0.10.0</bdi> · <bdi>24.7 MB</bdi>) · آيفون <bdi>iOS 16.4</bdi> فما فوق (من غير تحميل)</p>
 </div>
 <div class="phones"><div class="ph a"><img src="img/steps.webp" alt="شاشة الخطوات"></div><div class="ph b"><img src="img/home.webp" alt="الشاشة الرئيسية"></div></div>
 </header>
 
+<section class="sec" id="web">
+<h2>النسخة الجديدة: السعرات والأكل</h2><p class="sub">نسخة ويب بتفتح على الموبايل واللابتوب من غير تحميل: <bdi>bfit-balance.web.app</bdi></p>
+<div class="cta" style="margin-bottom:18px"><a class="btn" href="https://bfit-balance.web.app">افتح النسخة الجديدة</a></div>
+<img class="shot" src="img/web-home.png" alt="الشاشة الرئيسية في النسخة الجديدة: السعرات المتبقية والماكروز والوجبات">
+<ul class="list">
+<li><b>هدف السعرات والماكروز:</b> بتدخل وزنك وطولك وسنك ومستوى نشاطك وهدفك الأسبوعي، والتطبيق بيحسب سعراتك اليومية وبروتينك وكاربك ودهونك ومياهك.</li>
+<li><b>وجبات اليوم:</b> فطار وغدا وعشا وسناكس، وكل وجبة بتتخصم من المتبقي على طول.</li>
+<li><b>إضافة وجبة بالبحث أو الباركود:</b> تدوّر في مكتبة أكل مصري أو تمسح الباركود، وتحدد الكمية.</li>
+<li><b>متدرب وكوتش:</b> بتختار دورك عند التسجيل. المتدرب بيبعت كود الكوتش، والكوتش بيفتح صفحة كل متدرب فيها السجل والخطة والرسائل.</li>
+<li><b>شغال على اللابتوب:</b> نفس التطبيق بعرض كامل على الشاشة الكبيرة، وبياناتك محفوظة على جهازك وبيشتغل من غير إنترنت.</li>
+</ul>
+<div class="note"><b>تسجيل الدخول بجوجل.</b> النسخة دي فيها دخول بجوجل، ولسه محتاج خطوة واحدة في الكونسول عشان يتفعّل على السيرفر. لحد ما يتفعّل، استخدم الدخول التجريبي على الجهاز اللي جوّه التطبيق.</div>
+</section>
 <section class="sec" id="coach">
 <h2>برنامج الكابتن جوّه التطبيق</h2><p class="sub">ثبّت برنامج مدربك بضغطة واحدة، وكمّل عليه ١٢ أسبوع.</p>
 <div class="grid">
