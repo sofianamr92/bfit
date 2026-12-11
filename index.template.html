@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B Fit — تمارينك وخطواتك وتقدّمك في تطبيق واحد</title>
+<meta name="description" content="B Fit تطبيق بالعربي: جدول تمارين تلقائي، مكتبة 873 تمرين، عداد خطوات، سعرات ووجبات بالبحث والباركود، متابعة كوتش ومتدرب. من غير إعلانات.">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:T;src:url(fonts/Tajawal-Regular.ttf);font-weight:400}
+@font-face{font-family:T;src:url(fonts/Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:T;src:url(fonts/Tajawal-Bold.ttf);font-weight:700}
+:root{--bg:#0E1512;--s:#151f1a;--s2:#1b2822;--line:#24342c;--g:#2ECC71;--hi:#EAF3ED;--lo:#9DB3A5}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--hi);font-family:T,system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand img{width:36px;height:36px;border-radius:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--g);color:#04210F;font-weight:700;border-radius:14px;padding:14px 28px;font-size:18px}
+.btn.s{background:var(--s2);color:var(--hi);border:1px solid var(--line);font-weight:500}
+.btn.sm{padding:9px 18px;font-size:15px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px 0 56px}
+h1{font-size:46px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+h1 em{color:var(--g);font-style:normal}
+.lead{color:var(--lo);font-size:19px;margin:18px 0 26px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.meta{color:var(--lo);font-size:14px;margin-top:14px}
+.phones{display:flex;justify-content:center;gap:0;position:relative;height:520px}
+.ph{width:230px;border-radius:26px;border:6px solid #25352c;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55);position:absolute}
+.ph img{display:block;width:100%}
+.ph.a{left:calc(50% - 215px);top:30px;transform:rotate(-4deg)}
+.ph.b{left:calc(50% - 10px);top:0;transform:rotate(3deg);z-index:2}
+h2{font-size:32px;margin-bottom:10px}
+.sec{padding:48px 0}
+.sub{color:var(--lo);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card b{display:block;font-size:19px;margin-bottom:4px}
+.card span{color:var(--lo);font-size:15.5px}
+.dot{width:38px;height:38px;border-radius:11px;background:#173527;color:var(--g);display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.shots{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.shots figure{flex:0 0 210px}
+.shots img{width:210px;border-radius:20px;border:4px solid #25352c;display:block}
+.shots figcaption{text-align:center;color:var(--lo);font-size:14px;margin-top:8px}
+ol{list-style:none;counter-reset:s;display:grid;gap:12px}
+ol li{counter-increment:s;background:var(--s);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 18px;display:flex;gap:14px;align-items:flex-start}
+ol li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--g);color:#04210F;font-weight:700;display:grid;place-items:center}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:14px 18px;line-height:1.8}
+.shot{width:100%;border:1px solid var(--line);border-radius:18px;display:block;margin-top:16px}
+.note{background:#2a2414;border:1px solid #4a3f1d;border-radius:16px;padding:18px 20px;color:#f0dfae;margin-top:18px}
+.note b{color:#ffe9a3}
+.dl{background:linear-gradient(160deg,#173527,#10201a);border:1px solid var(--line);border-radius:26px;padding:40px;text-align:center}
+.dl img{width:84px;height:84px;border-radius:20px;margin-bottom:14px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;color:var(--lo);font-size:14px;text-align:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:12px}h1{font-size:34px}.phones{height:440px;order:-1}.ph{width:190px}.ph.a{left:calc(50% - 180px)}.ph.b{left:calc(50% - 8px)}.grid{grid-template-columns:1fr 1fr}.sec{padding:34px 0}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.dl{padding:28px 18px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.two .dl{margin:0}.two ol{margin:18px 0 14px;text-align:right}@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><div class="brand"><img src="img/icon.png" alt="">B Fit</div><a class="btn sm" href="https://bfit-balance.web.app">افتح التطبيق</a></nav>
+<header class="hero">
+<div>
+<h1>تمارينك وخطواتك وتقدّمك في <em>تطبيق واحد</em></h1>
+<p class="lead">B Fit تطبيق بالعربي لأندرويد وآيفون. بيعملك جدول تمارين على مقاسك أو بيشغّل برنامج كابتنك، وبيعد خطواتك، وبيوريك تقدّمك بالأرقام والرسوم. من غير إعلانات، وبيشتغل من غير إنترنت.</p>
+<div class="cta"><a class="btn" href="{{APK_URL}}" download>⬇ تحميل للأندرويد</a><a class="btn s" href="https://bfit-balance.web.app">افتح النسخة الجديدة على الويب</a><a class="btn s" href="#iphone"> آيفون (نسخة سفاري)</a></div>
+<p class="meta">أندرويد 8.0 فما فوق (<bdi>{{VERSION}}</bdi> · <bdi>{{APK_SIZE}}</bdi>) · آيفون <bdi>iOS 16.4</bdi> فما فوق (من غير تحميل)</p>
+</div>
+<div class="phones"><div class="ph a"><img src="img/steps.webp" alt="شاشة الخطوات"></div><div class="ph b"><img src="img/home.webp" alt="الشاشة الرئيسية"></div></div>
+</header>
+
+<section class="sec" id="web">
+<h2>النسخة الجديدة: السعرات والأكل</h2><p class="sub">نسخة ويب بتفتح على الموبايل واللابتوب من غير تحميل: <bdi>bfit-balance.web.app</bdi></p>
+<div class="cta" style="margin-bottom:18px"><a class="btn" href="https://bfit-balance.web.app">افتح النسخة الجديدة</a></div>
+<img class="shot" src="img/web-home.png" alt="الشاشة الرئيسية في النسخة الجديدة: السعرات المتبقية والماكروز والوجبات">
+<ul class="list">
+<li><b>هدف السعرات والماكروز:</b> بتدخل وزنك وطولك وسنك ومستوى نشاطك وهدفك الأسبوعي، والتطبيق بيحسب سعراتك اليومية وبروتينك وكاربك ودهونك ومياهك.</li>
+<li><b>وجبات اليوم:</b> فطار وغدا وعشا وسناكس، وكل وجبة بتتخصم من المتبقي على طول.</li>
+<li><b>إضافة وجبة بالبحث أو الباركود:</b> تدوّر في مكتبة أكل مصري أو تمسح الباركود، وتحدد الكمية.</li>
+<li><b>متدرب وكوتش:</b> بتختار دورك عند التسجيل. المتدرب بيبعت كود الكوتش، والكوتش بيفتح صفحة كل متدرب فيها السجل والخطة والرسائل.</li>
+<li><b>بتفتح على اللابتوب:</b> نسخة ويب بتشتغل على الشاشة الكبيرة من غير تحميل. دي نسخة أخف من تطبيق الأندرويد (مش نفس التطبيق): فيها الأكل والسعرات والتمارين والتقدم، ومفيهاش عدّاد الخطوات ولا المحادثة. من غير حساب، البيانات بتتحفظ على الجهاز ده بس، ومفيش مزامنة مع تطبيق الموبايل في النسخة دي.</li>
+</ul>
+<div class="note"><b>تسجيل الدخول بجوجل.</b> النسخة دي فيها دخول بجوجل، ولسه محتاج خطوة واحدة في الكونسول عشان يتفعّل على السيرفر. لحد ما يتفعّل، استخدم الدخول التجريبي على الجهاز اللي جوّه التطبيق.</div>
+</section>
+<section class="sec" id="coach">
+<h2>برنامج الكابتن جوّه التطبيق</h2><p class="sub">ثبّت برنامج مدربك بضغطة واحدة، وكمّل عليه ١٢ أسبوع.</p>
+<div class="grid">
+<div class="card"><div class="dot">١</div><b>تثبيت برنامج الكابتن</b><span>زر واحد يبني برنامج أمامي × خلفي كامل: ٤ أيام تمرين و٣ راحة بتمارينه ومجاميعه.</span></div>
+<div class="card"><div class="dot">٢</div><b>تقسيم أمامي / خلفي</b><span>خيار جديد في توليد الجدول يوزّع الأيام بالتبادل بين الجزء الأمامي والخلفي.</span></div>
+<div class="card"><div class="dot">٣</div><b>بديلين لكل تمرين</b><span>الجهاز مش فاضي؟ اختار البديل الأول أو التاني وبدّله في الجلسة.</span></div>
+<div class="card"><div class="dot">٤</div><b>فيديو لكل تمرين</b><span>زر تشغيل جنب التمرين يفتح فيديو الشرح من الكابتن.</span></div>
+<div class="card"><div class="dot">٥</div><b>بروتوكول الإحماء</b><span>تحضير قبل الجلسة، ومجاميع إحماء بنسبة من وزن الشغل بتتضاف بضغطة، وملاحظات الكابتن تحت كل تمرين.</span></div>
+<div class="card"><div class="dot">٦</div><b>مجاميع وعدّات وراحة</b><span>كل تمرين بيعرض مجاميعه ونطاق العدّات ومدة الراحة زي ما الكابتن كاتبها.</span></div>
+<div class="card"><div class="dot">٧</div><b>١٢ أسبوع وهدف كل جلسة</b><span>عدّاد الأسبوع ونسبة الالتزام، واقتراح وزنك وعدّاتك الجاية من آخر جلسة.</span></div>
+</div></section>
+
+<section class="sec" id="features">
+<h2>كل اللي تحتاجه للتمرين</h2><p class="sub">مش محتاج حسابات ولا اشتراك. بياناتك على موبايلك.</p>
+<div class="grid">
+<div class="card"><div class="dot">١</div><b>جدول تلقائي</b><span>اختار أيامك ومعداتك والتطبيق يولّد لك جدول أسبوعي، وتعدّل فيه زي ما تحب.</span></div>
+<div class="card"><div class="dot">٢</div><b>مكتبة 873 تمرين</b><span>تمارين بالصور والشرح، مع بحث وفلترة بالعضلة والمعدّات.</span></div>
+<div class="card"><div class="dot">٣</div><b>جلسة تمرين</b><span>سجّل المجموعات والأوزان وأنت بتتمرن، وشوف ملخص الجلسة في الآخر.</span></div>
+<div class="card"><div class="dot">٤</div><b>عداد خطوات</b><span>بيعد خطواتك في الخلفية، ومعاها السعرات والمسافة وهدفك اليومي.</span></div>
+<div class="card"><div class="dot">٥</div><b>تقدّم وأرقام قياسية</b><span>رسوم لحجم التدريب وتوازن العضلات وأرقامك القياسية في كل تمرين.</span></div>
+<div class="card"><div class="dot">٦</div><b>الوزن وصور التقدّم</b><span>تابع وزنك وقياساتك، وقارن صورك بجودتها الكاملة.</span></div>
+<div class="card"><div class="dot">٧</div><b>كارديو وتقويم ومواعيد</b><span>سجّل الكارديو، وشوف أيامك في التقويم، وحط تذكيرات لمواعيدك.</span></div>
+<div class="card"><div class="dot">٨</div><b>حاسبة الأطباق</b><span>اكتب الوزن اللي عايزه وشوف الأطباق على كل جنب من البار.</span></div>
+<div class="card"><div class="dot">٩</div><b>نسخة احتياطية</b><span>صدّر بياناتك في ملف واحد وارجع ليها وقت ما تحتاج.</span></div>
+</div></section>
+
+<section class="sec"><h2>من جوّه التطبيق</h2><p class="sub">لقطات حقيقية من B Fit.</p>
+<div class="shots">
+<figure><img src="img/home.webp" alt=""><figcaption>الرئيسية</figcaption></figure>
+<figure><img src="img/library.webp" alt=""><figcaption>مكتبة التمارين</figcaption></figure>
+<figure><img src="img/steps.webp" alt=""><figcaption>الخطوات</figcaption></figure>
+<figure><img src="img/progress.webp" alt=""><figcaption>التقدّم</figcaption></figure>
+<figure><img src="img/coach-session.webp" alt=""><figcaption>جلسة برنامج الكابتن</figcaption></figure>
+<figure><img src="img/coach-schedule.webp" alt=""><figcaption>جدول الكابتن</figcaption></figure>
+<figure><img src="img/session.webp" alt=""><figcaption>جلسة التمرين</figcaption></figure>
+</div></section>
+
+<section class="sec" id="download">
+<h2>حمّل B Fit</h2><p class="sub">اختار موبايلك.</p>
+<div class="two">
+<div class="dl" id="android"><img src="img/icon.png" alt="B Fit"><h2>أندرويد</h2><p class="sub" style="margin-bottom:18px">إصدار <bdi>{{VERSION}}</bdi> · <bdi>{{APK_SIZE}}</bdi> · <bdi>{{DATE}}</bdi></p>
+<a class="btn" href="{{APK_URL}}" download>تحميل B Fit للأندرويد (APK)</a>
+<ol>
+<li><span>اضغط زر التحميل، التنزيل بيبدأ على طول من غير أي صفحة في النص.</span></li>
+<li><span>افتح الملف من التنزيلات. لو أندرويد سأل، اضغط إعدادات وفعّل السماح بالتثبيت من المتصفح.</span></li>
+<li><span>ارجع واضغط تثبيت، وبعدها افتح B Fit.</span></li>
+<li><span>لو عندك نسخة قديمة هتتحدّث فوقها وبياناتك تفضل زي ما هي.</span></li>
+</ol>
+<div class="note"><b>هيظهر تحذير من أندرويد.</b> التطبيق مش على متجر Play، فممكن يعرض "مصدر غير معروف" أو تنبيه Play Protect. ده متوقع، كمّل التثبيت.</div>
+</div>
+<div class="dl" id="iphone"><img src="img/icon.png" alt="B Fit"><h2>آيفون</h2><p class="sub" style="margin-bottom:18px">نسخة ويب بتتثبّت من سفاري · من غير تحميل</p>
+<a class="btn" href="app/">افتح B Fit على الآيفون</a>
+<ol>
+<li><span>افتح الصفحة دي في <b>سفاري</b> (مش كروم)، واضغط الزر فوق.</span></li>
+<li><span>اضغط زر المشاركة (المربع اللي فيه سهم).</span></li>
+<li><span>انزل واضغط <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen) ثم إضافة.</span></li>
+<li><span>افتح B Fit من أيقونته على الشاشة الرئيسية.</span></li>
+</ol>
+<div class="note"><b>عن عدّاد الخطوات على الآيفون.</b> سفاري مبيسمحش بقراءة عدّاد الخطوات بتاع الجهاز. العدّ بيشتغل من حساس الحركة بس والتطبيق مفتوح والشاشة منورة، وفيه إدخال يدوي. الرقم تقريبي.</div>
+</div>
+</div></section>
+<footer>B Fit · توازن في كل خطوة</footer>
+</div>
+</body></html>
